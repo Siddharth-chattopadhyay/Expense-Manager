@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="assets/CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/CSS/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <header>
+        <section>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Expense Tracker</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Link</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Dropdown
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Action</a></li>
+                                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                            </li>
+                        </ul>
+                        <form class="d-flex gap-3">
+                            <a href="login.html" class="btn btn-primary">Login</a>
+                            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                            <a href="fetch.html" class="btn btn-primary">Fetch Data</a>
+
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addexpenses">
+                                Add Expenses
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </section>
+    </header>
+    <main>
+        <section class="text-center">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Expenses Name</th>
+                        <th scope="col">Expenses Amount</th>
+                        <th scope="col">Expenses Date <button type="button" id="sort"><i class="bi bi-caret-up-fill"></i></button></th>
+                        <th scope="col">Expenses Category <button data-bs-toggle="modal" data-bs-target="#filter"><i class="bi bi-funnel-fill"></i></button></th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expenses-holder">
+                    
+                </tbody>
+            </table>
+            <div class="text-center fw-bold text-danger" id="expenses-enpty-message">
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+
+
+    <!--Add Expenses -->
+    <div class="modal fade" id="addexpenses" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="add" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="add">Add Expense</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4">
+                    <label for="expname" class="form-label">Expenses Name</label>
+                    <input type="text" class="form-control" id="expname" value="" required aria-describedby="expnamehelp">
+                    <div id="expnamehelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+                <div class="my-4">
+                    <label for="expamount" class="form-label">Expenses Amount</label>
+                    <input type="number" class="form-control" id="expamount" value="" required aria-describedby="expamounthelp">
+                    <div id="expamounthelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+                <div class="my-4">
+                    <label for="expdate" class="form-label">Expenses Date</label>
+                    <input type="datetime-local" class="form-control" id="expdate" value="" required aria-describedby="expdatethelp">
+                    <div id="expdatethelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <label for="expcat" class="form-label">Expenses Category name</label>
+                    <input type="text" class="form-control" id="expcat" value="" required aria-describedby="expcathelp">
+                    <div id="expcathelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="expadd" class="btn btn-primary">Add Expense</button>
+                <a type="button" class="btn btn-primary d-none" id="signupmodal" href="signup.html">Sign Up</a>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense -->
+    <div class="modal fade" id="editexpense" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit Expense for "<span id="expn"></span>"</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="my-4">
+                    <label for="eexpamount" class="form-label">Expenses Amount</label>
+                    <input type="number" class="form-control" id="eexpamount" value="" required aria-describedby="eexpamounthelp">
+                    <div id="eexpamounthelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+                <div class="my-4">
+                    <label for="eexpdate" class="form-label">Expenses Date</label>
+                    <input type="datetime-local" class="form-control" id="eexpdate" value="" required aria-describedby="eexpdatethelp">
+                    <div id="eexpdatethelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <label for="eexpcat" class="form-label">Expenses Category name</label>
+                    <input type="text" class="form-control" id="eexpcat" value="" required aria-describedby="eexpcathelp">
+                    <div id="eexpcathelp" class="form-text text-danger">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="eexpedit" class="btn btn-primary">Confirm Edit Expense</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--Filter -->
+    <div class="modal fade" id="filter" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="fil" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="fil">Filter by category</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4">
+                    <label for="catFilter" class="form-label">Category Name</label>
+                    <input type="text" class="form-control" id="catFilter" value="" required aria-describedby="expnamehelp">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="fbtn" class="btn btn-primary">Filter</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/JS/bootstrap.bundle.js"></script>
+    <script src="assets/JS/script.js"></script>
+    <script>
+        showExpenses();
+    </script>
+</body>
+
+</html>

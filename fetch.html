@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/CSS/bootstrap.min.css">
+</head>
+<body>
+    <header>
+        <section>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Expense Tracker</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Link</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Dropdown
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Action</a></li>
+                                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                            </li>
+                        </ul>
+                        <form class="d-flex gap-3">
+                            <a href="login.html" class="btn btn-primary">Login</a>
+                            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                            <a href="index.html" class="btn btn-primary">Home</a>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </section>
+    </header>
+    <main>
+        <section class="px-5 mt-5">
+            <form>
+                <div class="mb-3">
+                    <label for="url" class="form-label">Email address</label>
+                    <input type="text" class="form-control" id="url" aria-describedby="urlhelp">
+                    <div id="urlhelp" class="form-text">Enter the valid URL to fetch data from</div>
+                </div>
+                <button type="button" onclick="fetchData()" class="btn btn-primary">Fetch</button>
+            </form>
+        </section>
+    </main>
+    <footer></footer>
+    <script src="assets/JS/bootstrap.bundle.js"></script>
+    <script src="assets/JS/script.js"></script>
+    <script>
+        async function fetchData(){
+            const url = document.getElementById("url");
+            const helper = document.getElementById("urlhelp");
+            const data = await fetch(url);
+            const json = await data.json();
+            if (json.header !== "expensemanagers")
+                setInputValid(url, false, helper, "Please enter valid url acceptable to Expense manager");
+            else {
+                const users = json.users;
+                for (const name in users){
+                    user.setUser(name, users[name].password);
+                    for (const dat of users[name].expenses){
+                        expenses.addExpenses(dat.name, dat.amount, dat.date, dat.category);
+                    }
+                }
+            }
+
+        }
+    </script>
+</body>
+</html>
